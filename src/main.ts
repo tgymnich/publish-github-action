@@ -52,7 +52,7 @@ async function run() {
     await octokit.repos.createRelease({owner: context.repo.owner, repo: context.repo.repo, tag_name: version, name: version});
 
   } catch (error) {
-    core.setFailed(error.message);
+    core.setFailed((error as any).message);
   }
 }
 
